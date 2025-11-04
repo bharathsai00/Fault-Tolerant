@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  primary:
+    image: python:3.10-slim
+    volumes: ['.:/app']
+    working_dir: /app
+    command: python src/primary.py --port 9000 --backups 127.0.0.1:9001,127.0.0.1:9002 --wal wal_primary.log
+  backup1:
+    image: python:3.10-slim
+    volumes: ['.:/app']
+    working_dir: /app
+    command: python src/backup.py --port 9001 --wal wal_backup1.log --primary 127.0.0.1:9000
+  backup2:
+    image: python:3.10-slim
+    volumes: ['.:/app']
+    working_dir: /app
+    command: python src/backup.py --port 9002 --wal wal_backup2.log --primary 127.0.0.1:9000
